@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Libre Baskerville", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui;
+  
+  --color-earth-deep: #0f110c;
+  --color-earth-side: #141611;
+  --color-earth-card: #1a1c18;
+  --color-earth-border: #2c3024;
+  --color-earth-text: #e0e2d9;
+  --color-earth-gold: #b49463;
+}
+
+body {
+  background-color: var(--color-earth-deep);
+  color: var(--color-earth-text);
+  font-family: var(--font-serif);
+  overflow: hidden;
+}
+
+.sidebar-border {
+  border-color: var(--color-earth-border);
+}
+
+.accent-gold {
+  color: var(--color-earth-gold);
+}
+
+.btn-natural {
+  @apply px-8 py-3 rounded-full border border-earth-gold text-earth-gold text-[10px] uppercase tracking-[0.2em] hover:bg-earth-gold hover:text-earth-deep transition-all font-sans font-bold italic;
+}
+
+.btn-natural-filled {
+  @apply px-8 py-3 rounded-full bg-earth-gold text-earth-deep text-[10px] uppercase tracking-[0.2em] hover:brightness-110 transition-all font-sans font-bold italic shadow-lg shadow-earth-gold/20;
+}
+
+.natural-card {
+  @apply bg-earth-card border border-earth-border rounded-xl;
+}
+
+.clip-path-moon {
+  clip-path: circle(50% at 50% 50%);
+}

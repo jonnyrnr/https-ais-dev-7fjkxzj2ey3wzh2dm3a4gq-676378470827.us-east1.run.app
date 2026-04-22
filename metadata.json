@@ -1,0 +1,6 @@
+{
+  "name": "Coven",
+  "description": "An arcane ritual generator and celestial guide for modern practitioners, blending psychic insight with practical Wiccan craft.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
