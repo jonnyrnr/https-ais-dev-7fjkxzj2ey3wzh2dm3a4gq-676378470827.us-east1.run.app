@@ -1,51 +1,66 @@
-# Coven — Arcane Ritual Generator
+<div align="center">
+<img src="docs/banner.svg" alt="Coven" width="100%">
 
-An AI ritual generator and celestial guide: describe an intention and Gemini drafts a ritual; the app adds the current moon phase / transit, a generated sigil, a mantra space with ambient audio, and a personal "grimoire" to save rituals.
+<a href="https://jonnyrnr.github.io/https-ais-dev-7fjkxzj2ey3wzh2dm3a4gq-676378470827.us-east1.run.app/"><img alt="demo live" src="https://img.shields.io/badge/demo-live-b8894a?style=for-the-badge&logo=githubpages&logoColor=fff"></a>
+<a href="https://github.com/jonnyrnr/https-ais-dev-7fjkxzj2ey3wzh2dm3a4gq-676378470827.us-east1.run.app/actions"><img alt="deploy" src="https://img.shields.io/github/actions/workflow/status/jonnyrnr/https-ais-dev-7fjkxzj2ey3wzh2dm3a4gq-676378470827.us-east1.run.app/pages.yml?style=for-the-badge&label=build"></a>
+<a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge"></a>
 
-> Suggested repository name: **`coven`** (the current name is an auto-generated AI Studio preview URL).
+<img alt="React" src="https://img.shields.io/badge/React-20232a?style=flat-square&logo=react&logoColor=61DAFB">
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=fff">
+<img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=fff">
+<img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=fff">
+<img alt="Gemini" src="https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=fff">
 
-<!-- Screenshot: add a capture of the running app at docs/screenshot.png and uncomment the line below -->
-<!-- ![Screenshot](docs/screenshot.png) -->
+### An arcane ritual lab: write an intention, and Gemini weaves a full rite matched to the current moon phase and the Wheel of the Year.
 
-## Features
+**[▶ Open the live app](https://jonnyrnr.github.io/https-ais-dev-7fjkxzj2ey3wzh2dm3a4gq-676378470827.us-east1.run.app/)**
 
-- **Ritual Lab:** AI-drafted rituals from your intention (Gemini 3 Flash preview)
-- **Celestial context:** moon phase and Wheel-of-the-Year info computed locally (`src/lib/astronomy.ts`)
-- **Sigil generator:** geometric / organic / abstract styles, animated
-- **Mantra Sanctum** with Web Audio chimes and drones
-- **Psychic Mirror** (camera-based reflection view)
-- **Personal Grimoire** saved in `localStorage`
+</div>
 
-## Tech stack
+<p align="center"><img src="docs/screenshot.png" alt="Coven screenshot" width="820"></p>
 
-React 19 · TypeScript · Vite 6 · Tailwind CSS 4 · Motion · lucide-react · `@google/genai`
+> Repo name is a leftover AI Studio URL; it is meant to be renamed to **`coven`** (Settings → General → Repository name). GitHub redirects the old URL.
 
-## Getting started
+## ✨ Features
 
-**Prerequisites:** Node.js 18+ and a free [Gemini API key](https://aistudio.google.com/app/apikey) for the AI features.
+- **Ritual Lab**: free-text intention or templates (protection, prosperity, healing…) → generated rite
+- **Live astronomy**: current moon phase and nearest sabbat computed locally (`src/lib/astronomy.ts`)
+- **Sacred tools** suggestions (resins, minerals, blades) per rite
+- **Sigils + mantra audio** for each ritual
+- **Grimoire**: save rituals to your book of shadows
+- Dark parchment-and-gold design with Motion animations
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+  I[Intention / template] --> G[Gemini<br/>src/services/geminiService.ts]
+  A[astronomy.ts<br/>moon phase · sabbat] --> G
+  G --> R[Rite: steps · tools · mantra · sigil]
+  R --> B[(Grimoire<br/>localStorage)]
+```
+
+## 🚀 Run it
 
 ```bash
+git clone https://github.com/jonnyrnr/https-ais-dev-7fjkxzj2ey3wzh2dm3a4gq-676378470827.us-east1.run.app.git coven && cd coven
 npm install
-cp .env.example .env.local   # or create .env.local
-# then put your key in .env.local:
-# GEMINI_API_KEY=your_key_here
-npm run dev                  # http://localhost:3000 (or the port Vite prints)
+echo "GEMINI_API_KEY=your_key" > .env.local   # needed for ritual generation
+npm run dev
 ```
 
-Production build:
+### 🔑 AI features & your API key
 
-```bash
-npm run build && npm run preview
-```
+The public demo ships **without any API key**. Everything except the AI buttons works out of the box; to try the AI features, click **Add key** in the demo bar and paste a free [Gemini API key](https://aistudio.google.com/apikey). It is stored only in your browser's `localStorage` and sent only to Google. For local dev, put `GEMINI_API_KEY=...` in `.env.local` instead.
 
-> **Security note:** Vite inlines `GEMINI_API_KEY` into the browser bundle, so this setup is for local use and demos. For a public deployment, move the Gemini calls behind a small server/proxy so the key never ships to the browser. Never commit `.env.local`.
+> For a production deployment, move Gemini calls behind a small server proxy so no key ever reaches the browser.
 
-## Status
+## 🗺️ Roadmap
 
-Builds and type-checks cleanly (fixed a missing `AnimatePresence` import and missing React type packages; the app no longer crashes on load when no API key is set).
+- [ ] Print / PDF export of a rite
+- [ ] Shareable ritual cards
+- [ ] Rename repo to `coven`
 
-**Next steps:** export rituals as PDF/print view; remove unused template deps (`express`).
+## 📄 License
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+MIT © Jonathan Wiese ([@jonnyrnr](https://github.com/jonnyrnr)). See [LICENSE](LICENSE).
