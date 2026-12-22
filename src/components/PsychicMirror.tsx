@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Camera, RefreshCw, Eye, Sparkles } from 'lucide-react';
 
-import { generatePsychicReading } from '../services/geminiService';
+import { generatePsychicReading, lastNotice } from '../services/geminiService';
 import { getMoonPhase } from '../lib/astronomy';
 
 type TemporalState = 'past' | 'present' | 'future';
@@ -129,6 +129,7 @@ export const PsychicMirror: React.FC<{ intent: string }> = ({ intent }) => {
                                 <p className="text-sm italic font-serif leading-relaxed text-earth-gold">
                                     {readingText}
                                 </p>
+                                {!loadingReading && lastNotice && <p className="mt-2 text-[10px] opacity-60 font-sans" role="status">{lastNotice}</p>}
                             </motion.div>
                         </div>
                     </motion.div>

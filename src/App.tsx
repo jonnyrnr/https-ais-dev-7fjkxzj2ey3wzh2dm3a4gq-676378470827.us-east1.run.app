@@ -88,7 +88,7 @@ export default function App() {
       const result = await generateRitual(intent, moon.name, sabbat.name);
       setRitual(result);
     } catch (err) {
-      setError('The energies are clouded. Please try again when the veil is thinner.');
+      setError(`Could not weave the rite: ${err instanceof Error ? err.message : String(err)}`);
       console.error(err);
     } finally {
       setLoading(false);
@@ -288,6 +288,8 @@ export default function App() {
                     <p className="text-xs tracking-[0.2em] opacity-60 uppercase font-sans font-bold">
                       {ritual ? "Personalize the generated energy for your working" : "Connect with the energies of the hearth and shadow"}
                     </p>
+                        {ritual?.notice && <p className="text-xs opacity-70 font-sans mt-2" role="status">{ritual.notice}</p>}
+                        {ritual?.source === 'gemini' && <p className="text-xs opacity-50 font-sans mt-2">Written by Gemini</p>}
                   </header>
 
                   {!ritual || loading ? (
@@ -337,6 +339,7 @@ export default function App() {
                         </button>
                       </div>
                       {error && <p className="text-center text-red-500/80 italic text-sm font-sans tracking-wide">{error}</p>}
+                      {ritual?.notice && <p className="text-center text-xs opacity-60 font-sans" role="status">{ritual.notice}</p>}
                     </div>
                   ) : (
                     <div className="space-y-8 pb-12">

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Wind, Volume2, Waves } from 'lucide-react';
 
-import { generateMantra } from '../services/geminiService';
+import { generateMantra, lastNotice } from '../services/geminiService';
 import { arcaneAudio } from '../lib/audio';
 
 const MANTRAS = [
@@ -16,6 +16,7 @@ const MANTRAS = [
 
 export const MantraSanctum: React.FC<{ intent: string }> = ({ intent }) => {
   const [mantra, setMantra] = useState(MANTRAS[0]);
+  const [note, setNote] = useState('');
   const [isBreathing, setIsBreathing] = useState(false);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const [loadingMantra, setLoadingMantra] = useState(false);
@@ -48,7 +49,7 @@ export const MantraSanctum: React.FC<{ intent: string }> = ({ intent }) => {
     setLoadingMantra(true);
     try {
       const newMantra = await generateMantra(intent || "Inner peace");
-      setMantra(newMantra);
+      setMantra(newMantra); setNote(lastNotice);
     } catch (err) {
       console.error(err);
       // Fallback
@@ -108,6 +109,7 @@ export const MantraSanctum: React.FC<{ intent: string }> = ({ intent }) => {
                     "{mantra}"
                 </motion.p>
             </AnimatePresence>
+            {note && <p className="mt-2 text-[10px] opacity-60 font-sans" role="status">{note}</p>}
         </div>
       </div>
 
