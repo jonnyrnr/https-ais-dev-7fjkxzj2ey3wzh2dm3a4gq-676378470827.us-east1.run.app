@@ -1,6 +1,18 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// Lazily create the Gemini client so the app still loads (and shows a clear
+// message) when no API key is configured, instead of crashing on import.
+let _ai: GoogleGenAI | null = null;
+const getAI = (): GoogleGenAI => {
+  if (!_ai) {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      throw new Error('Gemini API key missing: add GEMINI_API_KEY to .env.local and restart the dev server.');
+    }
+    _ai = new GoogleGenAI({ apiKey });
+  }
+  return _ai;
+};
 
 export interface RitualResponse {
   id: string;
@@ -25,7 +37,7 @@ export async function generateMantra(intent: string): Promise<string> {
   const prompt = `Generate a single, powerful meditational mantra (max 10 words) based on this intent: ${intent}.
   The mantra should be poetic, rhythmic, and suitable for deep breathing exercises. Do not mention magic or artificial intelligence.`;
 
-  const response = await ai.models.generateContent({
+  const response = await getAI().models.generateContent({
     model: "gemini-3-flash-preview",
     contents: prompt
   });
@@ -41,7 +53,7 @@ export async function generatePsychicReading(intent: string, moonPhase: string):
   
   The tone should be ethereal, enigmatic, and deeply insightful.`;
 
-  const response = await ai.models.generateContent({
+  const response = await getAI().models.generateContent({
     model: "gemini-3-flash-preview",
     contents: prompt
   });
@@ -60,7 +72,7 @@ export async function generateRitual(intent: string, moonPhase: string, sabbat: 
   Also provide a "Scientific Interpretation" that translates the mystical elements into psychological or neuro-scientific logic (e.g., semantic priming, rhythmic entrainment, tactile anchors, limbic system stimulation). 
   Provide a brief "Psychic Insight" regarding the alignment of these energies.`;
 
-  const response = await ai.models.generateContent({
+  const response = await getAI().models.generateContent({
     model: "gemini-3-flash-preview",
     contents: prompt,
     config: {
